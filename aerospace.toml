@@ -157,12 +157,11 @@ alt-tab = 'workspace-back-and-forth'
 alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
 # Ghostty uses native macOS tabs, which AeroSpace sees as separate windows.
-# Ghostty uses native macOS tabs, which AeroSpace sees as separate windows.
-# Floating is the documented workaround so new tabs do not become panes.
+# Force detected Ghostty windows back into the tiling layout.
 # See: https://ghostty.org/docs/help/macos-tiling-wms#aerospace
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
-run = ['layout floating']
+run = ['layout tiling']
 
 [[on-window-detected]]
 if.app-id = 'com.apple.systempreferences'
