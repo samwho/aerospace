@@ -7,10 +7,10 @@ config-version = 2
 
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
-after-startup-command = []
+after-startup-command = ['exec-and-forget /bin/bash "$HOME/.config/aerospace/arrange-center.sh"']
 
 # Start AeroSpace at login
-start-at-login = false
+start-at-login = true
 
 # Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
 enable-normalization-flatten-containers = true
@@ -158,6 +158,27 @@ cmd-ctrl-f = "layout floating"
 cmd-ctrl-tab = 'workspace-back-and-forth'
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-workspace-to-monitor
 cmd-ctrl-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+
+# Restore app placement on startup and as windows reopen after login.
+[[on-window-detected]]
+if.app-id = 'com.ampcode.amp.macos'
+run = ['layout tiling', 'move-node-to-workspace up']
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Music'
+run = ['layout tiling', 'move-node-to-workspace right']
+
+[[on-window-detected]]
+if.app-id = 'com.tinyspeck.slackmacgap'
+run = ['layout tiling', 'move-node-to-workspace down']
+
+[[on-window-detected]]
+if.app-id = 'com.google.Chrome'
+run = ['layout tiling', 'move-node-to-workspace center', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/arrange-center.sh"']
+
+[[on-window-detected]]
+if.app-id = 'com.superlogical.rex'
+run = ['layout tiling', 'move-node-to-workspace center', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/arrange-center.sh"']
 
 # Ghostty uses native macOS tabs, which AeroSpace sees as separate windows.
 # Force detected Ghostty windows back into the tiling layout.
